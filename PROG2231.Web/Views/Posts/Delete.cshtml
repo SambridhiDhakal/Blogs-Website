@@ -1,0 +1,52 @@
+@model PROG2231.Web.Models.Post
+
+@{
+    ViewData["Title"] = "Delete";
+}
+
+<h1>Delete</h1>
+
+<h3>Are you sure you want to delete this?</h3>
+
+<div>
+    <h4>Post</h4>
+    <hr />
+
+    <dl class="row">
+        <dt class="col-sm-2">Title</dt>
+        <dd class="col-sm-10">@Model.PostTitle</dd>
+
+        <dt class="col-sm-2">Content</dt>
+        <dd class="col-sm-10">
+            @{
+                var content = Model.PostContent ?? "";
+                var preview = content.Length > 120 ? content.Substring(0, 120) + "..." : content;
+            }
+            @preview
+        </dd>
+
+        <dt class="col-sm-2">Date</dt>
+        <dd class="col-sm-10">@Model.CreatedAt.ToString("MMM dd, yyyy")</dd>
+
+        <dt class="col-sm-2">Author</dt>
+        <dd class="col-sm-10">@Model.BlogAuthor</dd>
+
+        <dt class="col-sm-2">Category</dt>
+        <dd class="col-sm-10">@Model.Category?.CategoryName</dd>
+
+        <dt class="col-sm-2">Tags</dt>
+        <dd class="col-sm-10">
+            @foreach (var tag in Model.Tags ?? new List<PROG2231.Web.Models.Tag>())
+            {
+                <span class="badge bg-secondary">@tag.TagName</span>
+            }
+        </dd>
+    </dl>
+
+    <form asp-action="Delete">
+         <input type="hidden" asp-for="PostId" />
+        <button type="submit" class="btn-custom btn-delete">Delete</button> |
+        <a asp-action="Index" class="btn-custom btn-back">Back to List</a>
+    </form>
+</div>
+   

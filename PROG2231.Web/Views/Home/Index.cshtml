@@ -1,0 +1,79 @@
+﻿@model List<PROG2231.Web.Models.Post>
+
+@{
+    ViewData["Title"] = "Welcome to Blog! Scroll Latest Posts!";
+}
+
+<h1 style="margin-bottom:20px;">Latest Posts</h1>
+
+@if (Model == null || !Model.Any())
+{
+    <p>No posts available.</p>
+}
+else
+{
+    <div style="display:flex; flex-wrap:wrap; gap:20px;">
+     
+        @foreach (var post in Model)
+        {
+            var imageUrl = post.Images != null && post.Images.Any()
+                ? post.Images.First().ImageAddress
+                : "https://via.placeholder.com/400x200?text=No+Image";
+
+            <div style="border:1px solid #ccc; padding:15px; width:300px; border-radius:5px;">
+                <img src="@imageUrl" alt="Post Image" style="width:100%; height:auto; border-radius:5px;">
+
+                <h3 style="margin-top:10px;">@post.PostTitle</h3>
+
+                <p style="color:#777; margin:0;">
+                    @post.CreatedAt.ToString("MMM dd, yyyy") · @post.BlogAuthor
+                </p>
+
+                <p style="font-size:14px; color:#555; margin-top:5px;">
+                    <strong>Category:</strong> @post.Category?.CategoryName
+                </p>
+
+                <p style="font-size:14px;">
+                    @{
+                        var content = post.PostContent ?? "";
+                        var preview = content.Length > 120
+                            ? content.Substring(0, 120) + "..."
+                            : content;
+                    }
+                    @preview
+                </p>
+
+                @if (post.Tags != null && post.Tags.Any())
+                {
+                    <div style="margin:5px 0;">
+                        @foreach (var tag in post.Tags)
+                        {
+                            <span style="
+                                padding:3px 8px;
+                                background:#eee;
+                                border-radius:4px;
+                                font-size:12px;
+                                margin-right:4px;
+                            ">
+                                @tag.TagName
+                            </span>
+                        }
+                    </div>
+                }
+
+                <a asp-controller="Posts" asp-action="Details" asp-route-id="@post.PostId"
+                   style="
+                        display:inline-block;
+                        margin-top:10px;
+                        padding:6px 12px;
+                        background:#007bff;
+                        color:white;
+                        border-radius:4px;
+                        text-decoration:none;
+                   ">
+                    Read More
+                </a>
+            </div>
+        }
+    </div>
+}

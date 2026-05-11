@@ -1,0 +1,64 @@
+@model IEnumerable<PROG2231.Web.Models.Post>
+
+@{
+    ViewData["Title"] = "Manage Posts";
+}
+
+<h1>Manage Posts</h1>
+
+<p>
+    <a asp-action="Create" class="btn-custom btn-create">Create New</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.PostTitle)</th>
+            <th>@Html.DisplayNameFor(model => model.PostContent)</th>
+            <th>@Html.DisplayNameFor(model => model.CreatedAt)</th>
+            <th>@Html.DisplayNameFor(model => model.BlogAuthor)</th>
+            <th>Category</th>
+            <th>Tags</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model)
+{
+        <tr>
+            <td>@Html.DisplayFor(modelItem => item.PostTitle)</td>
+
+            <td>
+                @{
+                    var content = item.PostContent ?? "";
+                    var preview = content.Length > 60 
+                        ? content.Substring(0, 60) + "..." 
+                        : content;
+                }
+                @preview
+            </td>
+
+            <td>@item.CreatedAt.ToString("MMM dd, yyyy")</td>
+            <td>@item.BlogAuthor</td>
+
+            <td>@item.Category?.CategoryName</td>
+
+            <td>
+                @foreach (var tag in item.Tags ?? new List<PROG2231.Web.Models.Tag>())
+                {
+                    <span class="badge bg-secondary">@tag.TagName</span>
+                }
+            </td>
+
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.PostId" class="btn-custom btn-edit">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.PostId" class="btn-custom btn-details">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.PostId" class="btn-custom btn-delete">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+
+
+
